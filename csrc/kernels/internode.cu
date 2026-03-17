@@ -1219,7 +1219,7 @@ void dispatch(void* recv_x,
               int num_channels,
               bool low_latency_mode) {
     constexpr int kNumDispatchRDMASenderWarps = 7;
-    constexpr int kNumTMABytesPerWarp = 16384;
+    constexpr int kNumTMABytesPerWarp = 17408;
     constexpr int smem_size = kNumTMABytesPerWarp * NUM_MAX_NVL_PEERS;
 
     // Make sure never OOB
@@ -2277,7 +2277,7 @@ void combine(cudaDataType_t type,
              int num_channels,
              bool low_latency_mode) {
     constexpr int kNumCombineForwarderWarps = 24;
-    constexpr int kNumTMABytesPerSenderWarp = 16384;
+    constexpr int kNumTMABytesPerSenderWarp = 17408;
     constexpr int kNumTMABytesPerForwarderWarp = 9248;
     constexpr int smem_size =
         std::max(kNumTMABytesPerSenderWarp * NUM_MAX_NVL_PEERS, kNumTMABytesPerForwarderWarp * kNumCombineForwarderWarps);
